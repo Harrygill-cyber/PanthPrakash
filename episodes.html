@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Episodes | Panth Prakash</title>
+<meta name="description" content="Browse monthly releases of Panth Prakash — Illuminating the Guru Panth through curated historical narratives."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-fixed": "#ffddb2",
+          "secondary": "#745b00",
+          "surface-container": "#eeedf2",
+          "on-primary-fixed": "#001b3d",
+          "on-surface-variant": "#43474f",
+          "tertiary-fixed-dim": "#f7bc67",
+          "inverse-primary": "#a9c7ff",
+          "error": "#ba1a1a",
+          "surface-container-lowest": "#ffffff",
+          "tertiary-container": "#3e2700",
+          "on-tertiary-fixed": "#291800",
+          "secondary-fixed": "#ffe089",
+          "on-error-container": "#93000a",
+          "on-secondary-container": "#725a00",
+          "error-container": "#ffdad6",
+          "on-tertiary-container": "#bd893a",
+          "primary-container": "#002b5b",
+          "outline-variant": "#c4c6d0",
+          "background": "#faf9fe",
+          "primary-fixed-dim": "#a9c7ff",
+          "on-primary-container": "#7594ca",
+          "surface-bright": "#faf9fe",
+          "on-background": "#1a1c1f",
+          "surface-dim": "#dad9de",
+          "tertiary": "#231400",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#fcd353",
+          "secondary-fixed-dim": "#eac243",
+          "on-tertiary-fixed-variant": "#624000",
+          "surface-container-highest": "#e3e2e7",
+          "on-surface": "#1a1c1f",
+          "on-secondary-fixed": "#241a00",
+          "on-tertiary": "#ffffff",
+          "surface-container-high": "#e8e7ec",
+          "on-primary": "#ffffff",
+          "inverse-on-surface": "#f1f0f5",
+          "surface-tint": "#405f91",
+          "primary": "#001736",
+          "outline": "#747780",
+          "surface-variant": "#e3e2e7",
+          "surface": "#faf9fe",
+          "primary-fixed": "#d6e3ff",
+          "inverse-surface": "#2f3034",
+          "on-primary-fixed-variant": "#264778",
+          "surface-container-low": "#f4f3f8",
+          "on-error": "#ffffff",
+          "on-secondary-fixed-variant": "#574500"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "fontFamily": {
+          "headline": ["Newsreader", "serif"],
+          "body": ["Manrope", "sans-serif"],
+          "label": ["Manrope", "sans-serif"]
+        }
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  }
+
+  .glass-nav {
+    background: rgba(0, 23, 54, 0.6);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    border-bottom: 1px solid rgba(255, 224, 137, 0.06);
+  }
+
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.015;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  .footer-gradient {
+    background: linear-gradient(180deg, #020617 0%, #0a0f1a 100%);
+    position: relative;
+  }
+  .footer-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(234, 194, 67, 0.3), transparent);
+  }
+
+  /* Sidebar dark theme */
+  .sidebar-dark {
+    background: linear-gradient(180deg, #001736 0%, #001229 100%);
+  }
+
+  .sidebar-item {
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 8px;
+  }
+
+  .sidebar-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+    background: transparent;
+    transition: background 0.3s ease;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .sidebar-item:hover {
+    background: rgba(255, 224, 137, 0.06);
+  }
+
+  .sidebar-item.active {
+    background: rgba(255, 224, 137, 0.1);
+  }
+
+  .sidebar-item.active::before {
+    background: #eac243;
+  }
+
+  .sidebar-item.active .item-title {
+    color: #ffe089;
+    font-weight: 700;
+  }
+
+  .sidebar-item.active .item-date {
+    color: rgba(255, 224, 137, 0.6);
+  }
+
+  .sidebar-item.active .item-icon-wrap {
+    background: rgba(255, 224, 137, 0.15);
+  }
+
+  .sidebar-item.active .item-icon {
+    color: #eac243;
+  }
+
+  /* Khanda watermark for sidebar */
+  .khanda-watermark {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCVlFk-o7mEmJN7C_xlYuSQSqBXpB6ZVcLSHhg2SZBT8TqWJZnO9em_AzJZl6PcpYWFb60AN9uSrNF3FfENi5jsxo87_kTjNQlHRIlieifweEdOAusyiLshjz8VXLkZ6oCiZ_5mnCKZAACk49PhxPIaJRydkxDz8tPjMZkG9uD9v6_4Fc4cubkBHHvJa2oOjN_8lrr5p8ZNN15YyxW5E8k8w4OuuRtLZBXheBCaXfCwbZJrwYOkim8o8m8CsVQATSqZa-mzPAHTaTg);
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: 60%;
+    opacity: 0.04;
+    filter: invert(1);
+  }
+
+  /* Hero gradient for main area */
+  .hero-gradient-bg {
+    background: linear-gradient(135deg, rgba(0, 23, 54, 0.03) 0%, rgba(0, 43, 91, 0.06) 50%, rgba(116, 91, 0, 0.03) 100%);
+  }
+
+  /* Page transition */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fadeSlideIn 0.5s ease-out forwards;
+  }
+
+  /* Scrollbar styling for dark sidebar */
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 224, 137, 0.15);
+    border-radius: 4px;
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 224, 137, 0.3);
+  }
+
+  /* Year section expand/collapse */
+  .year-issues {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .year-issues.expanded {
+    max-height: 1000px;
+  }
+  .year-chevron {
+    transition: transform 0.3s ease;
+  }
+  .year-chevron.rotated {
+    transform: rotate(180deg);
+  }
+
+  /* Mobile sidebar */
+  .mobile-sidebar-overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .mobile-sidebar-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-sidebar-panel {
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .mobile-sidebar-panel.open {
+    transform: translateX(0);
+  }
+
+  /* PDF embed shadow */
+  .pdf-frame {
+    box-shadow: 0 20px 60px rgba(0, 27, 54, 0.12);
+  }
+
+  /* Glow accent for welcome icon */
+  .icon-glow {
+    box-shadow: 0 0 40px rgba(234, 194, 67, 0.15), 0 0 80px rgba(0, 43, 91, 0.1);
+  }
+</style>
+</head>
+
+<body class="bg-background text-on-surface font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+
+<!-- Noise Overlay -->
+<div class="noise-overlay"></div>
+
+<!-- TopNavBar -->
+<nav id="main-nav" class="fixed top-0 w-full z-50 glass-nav transition-all duration-500">
+  <div class="flex justify-between items-center w-full px-5 md:px-12 py-4 md:py-5 mx-auto max-w-[1400px]">
+    <a href="code.html" class="flex items-center gap-3 group">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:shadow-amber-500/40 transition-shadow">
+        <span class="text-white font-headline font-bold text-sm">P</span>
+      </div>
+      <span class="text-xl font-headline italic text-amber-400 tracking-wide group-hover:text-amber-300 transition-colors">Panth Prakash</span>
+    </a>
+
+    <div class="hidden md:flex items-center space-x-1">
+      <a class="px-5 py-2 text-slate-300 hover:text-amber-300 transition-all font-sans tracking-widest uppercase text-[11px] rounded-full hover:bg-white/5" href="code.html">
+        Home
+      </a>
+      <a class="relative px-5 py-2 text-amber-400 font-sans tracking-widest uppercase text-[11px] font-bold rounded-full bg-amber-400/10" href="episodes.html">
+        Episodes
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button class="text-slate-300 hover:text-amber-400 p-2.5 rounded-full hover:bg-white/5 transition-all duration-300" aria-label="Search">
+        <span class="material-symbols-outlined text-[20px]">search</span>
+      </button>
+      <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-amber-400 p-2.5 rounded-full hover:bg-white/5 transition-all duration-300" aria-label="Open menu">
+        <span class="material-symbols-outlined text-[20px]">menu</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Sidebar Overlay -->
+<div id="mobile-sidebar-overlay" class="fixed inset-0 z-[60] bg-black/50 mobile-sidebar-overlay md:hidden">
+  <div id="mobile-sidebar-panel" class="mobile-sidebar-panel w-80 max-w-[85vw] h-full sidebar-dark shadow-2xl">
+    <div class="flex items-center justify-between px-6 py-6">
+      <span class="font-headline text-lg text-secondary-fixed italic">Monthly Releases</span>
+      <button id="mobile-sidebar-close" class="text-slate-400 hover:text-white p-1 transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="h-[1px] mx-6 bg-gradient-to-r from-transparent via-secondary-fixed/20 to-transparent"></div>
+    <div id="mobile-sidebar-content" class="sidebar-scroll overflow-y-auto h-[calc(100%-80px)] p-4">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Page Content -->
+<div class="pt-[88px] flex min-h-screen">
+
+  <!-- Desktop Left Sidebar -->
+  <aside class="hidden md:flex flex-col w-[320px] min-w-[320px] sidebar-dark h-[calc(100vh-88px)] sticky top-[88px] relative overflow-hidden">
+
+    <!-- Watermark -->
+    <div class="absolute inset-0 khanda-watermark pointer-events-none"></div>
+
+    <!-- Sidebar Header -->
+    <div class="relative z-10 px-8 pt-8 pb-4">
+      <h2 class="font-headline text-2xl text-white">Monthly Releases</h2>
+      <p class="text-slate-400 text-xs tracking-wide mt-2 font-light">Browse our complete archive of Panth Prakash issues</p>
+    </div>
+
+    <!-- Divider -->
+    <div class="relative z-10 h-[1px] mx-6 bg-gradient-to-r from-transparent via-secondary-fixed/20 to-transparent"></div>
+
+    <!-- Issue List -->
+    <nav id="sidebar-nav" class="relative z-10 sidebar-scroll overflow-y-auto flex-1 py-4 px-4">
+      <!-- Populated by JS -->
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="relative z-10 px-6 py-5 bg-black/20">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-secondary-fixed-dim text-lg">library_books</span>
+        <span class="text-xs tracking-wide text-slate-400"><span id="total-issues" class="font-bold text-secondary-fixed">0</span> Issues Available</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 min-w-0">
+
+    <!-- Mobile top bar for episodes -->
+    <div class="md:hidden flex items-center gap-3 px-4 py-3 bg-primary sticky top-[88px] z-30">
+      <button id="mobile-sidebar-trigger" class="flex items-center gap-2 text-secondary-fixed text-sm font-semibold px-3 py-2 rounded-xl bg-primary-container hover:bg-primary-container/80 transition-colors">
+        <span class="material-symbols-outlined text-lg">menu_book</span>
+        Browse Issues
+      </button>
+      <div id="mobile-current-label" class="text-xs text-slate-300 truncate"></div>
+    </div>
+
+    <!-- Welcome / Empty State -->
+    <div id="welcome-state" class="flex flex-col items-center justify-center min-h-[calc(100vh-88px)] px-8 text-center animate-fade-in hero-gradient-bg">
+      <div class="max-w-lg">
+        <div class="w-24 h-24 mx-auto mb-8 rounded-2xl bg-gradient-to-br from-primary/15 to-primary-container/30 flex items-center justify-center icon-glow">
+          <span class="material-symbols-outlined text-5xl text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 0, 'wght' 300;">auto_stories</span>
+        </div>
+        <h2 class="font-headline text-4xl md:text-5xl text-primary mb-4">Select an Issue</h2>
+        <p class="text-on-surface-variant text-lg font-light leading-relaxed mb-10">
+          Choose a monthly release from the sidebar to begin reading. Each issue brings you closer to the profound history of the Guru Panth.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-primary/5 text-primary text-xs tracking-wide rounded-full border border-primary/10">
+            <span class="material-symbols-outlined text-sm text-secondary">picture_as_pdf</span>
+            Full PDF Reader
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-primary/5 text-primary text-xs tracking-wide rounded-full border border-primary/10">
+            <span class="material-symbols-outlined text-sm text-secondary">zoom_in</span>
+            Zoom & Navigate
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-primary/5 text-primary text-xs tracking-wide rounded-full border border-primary/10">
+            <span class="material-symbols-outlined text-sm text-secondary">download</span>
+            Download
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PDF Viewer -->
+    <div id="pdf-viewer" class="hidden animate-fade-in min-h-[calc(100vh-88px)] hero-gradient-bg">
+
+      <!-- PDF Header Bar -->
+      <div class="sticky top-[88px] z-20 bg-primary/95 backdrop-blur-md shadow-lg" style="border-bottom: 1px solid rgba(234, 194, 67, 0.08);">
+        <div class="px-4 md:px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="hidden md:flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary-container to-primary-container/80 shadow-inner">
+              <span class="material-symbols-outlined text-secondary-fixed-dim">picture_as_pdf</span>
+            </div>
+            <div class="min-w-0">
+              <h3 id="pdf-title" class="font-headline text-xl text-white truncate">Issue Title</h3>
+              <p id="pdf-subtitle" class="text-xs text-slate-400 tracking-wide mt-0.5">Monthly Release</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a id="pdf-download-btn" href="#" download class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 text-xs font-bold tracking-widest uppercase rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg shadow-amber-500/20">
+              <span class="material-symbols-outlined text-sm">download</span>
+              <span class="hidden sm:inline">Download</span>
+            </a>
+            <button id="pdf-fullscreen-btn" class="p-2.5 text-slate-400 hover:text-secondary-fixed hover:bg-white/5 rounded-full transition-all" title="Fullscreen">
+              <span class="material-symbols-outlined">fullscreen</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF Embed -->
+      <div class="px-4 md:px-8 py-6 pb-12">
+        <div class="pdf-frame rounded-xl overflow-hidden bg-white">
+          <iframe id="pdf-iframe" class="w-full border-0" style="height: calc(100vh - 220px); min-height: 600px;" src="" title="PDF Reader"></iframe>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- Footer -->
+<footer class="footer-gradient text-center">
+  <div class="flex flex-col items-center justify-center space-y-6 w-full px-8 py-20 md:py-24 text-center max-w-4xl mx-auto">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+        <span class="text-white font-headline font-bold text-sm">P</span>
+      </div>
+      <span class="text-lg font-headline italic text-amber-400">Panth Prakash</span>
+    </div>
+    <p class="text-slate-500 text-sm max-w-md leading-relaxed">Illuminating the Guru Panth through curated historical narratives and community awareness.</p>
+    <div class="flex flex-wrap justify-center gap-8 pt-2">
+      <a class="text-slate-500 hover:text-amber-400 transition-colors text-sm tracking-tight" href="#">Privacy Policy</a>
+      <a class="text-slate-500 hover:text-amber-400 transition-colors text-sm tracking-tight" href="#">Terms of Service</a>
+      <a class="text-slate-500 hover:text-amber-400 transition-colors text-sm tracking-tight" href="episodes.html">Archive</a>
+    </div>
+    <div class="w-full">
+      <div class="h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
+    </div>
+    <div class="flex flex-col md:flex-row items-center justify-between w-full gap-4">
+      <p class="text-slate-600 text-xs tracking-wide">&copy; 2026 Panth Prakash. All rights reserved.</p>
+      <div class="flex space-x-4">
+        <span class="material-symbols-outlined text-slate-600 hover:text-amber-500 cursor-pointer text-[20px] transition-colors">rss_feed</span>
+        <span class="material-symbols-outlined text-slate-600 hover:text-amber-500 cursor-pointer text-[20px] transition-colors">podcasts</span>
+        <span class="material-symbols-outlined text-slate-600 hover:text-amber-500 cursor-pointer text-[20px] transition-colors">share</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// ISSUE CATALOG — Add new PDF issues here
+// ============================================================
+const issues = [
+  {
+    id: "issue-1",
+    title: "Panth Prakash Issue 1",
+    month: "April",
+    year: 2026,
+    description: "The inaugural issue — exploring the foundations of the Guru Panth.",
+    file: "Panth Prakash issue 1.pdf"
+  },
+  // -----------------------------------------------------------
+  // To add a new issue, copy the block below and fill it in:
+  //
+  // {
+  //   id: "issue-2",
+  //   title: "Panth Prakash Issue 2",
+  //   month: "May",
+  //   year: 2026,
+  //   description: "A brief description of this issue.",
+  //   file: "Panth Prakash issue 2.pdf"
+  // },
+  // -----------------------------------------------------------
+];
+
+// ============================================================
+// DOM REFERENCES
+// ============================================================
+const sidebarNav = document.getElementById('sidebar-nav');
+const mobileSidebarContent = document.getElementById('mobile-sidebar-content');
+const welcomeState = document.getElementById('welcome-state');
+const pdfViewer = document.getElementById('pdf-viewer');
+const pdfIframe = document.getElementById('pdf-iframe');
+const pdfTitle = document.getElementById('pdf-title');
+const pdfSubtitle = document.getElementById('pdf-subtitle');
+const pdfDownloadBtn = document.getElementById('pdf-download-btn');
+const pdfFullscreenBtn = document.getElementById('pdf-fullscreen-btn');
+const totalIssuesEl = document.getElementById('total-issues');
+const mobileCurrentLabel = document.getElementById('mobile-current-label');
+
+const mobileSidebarOverlay = document.getElementById('mobile-sidebar-overlay');
+const mobileSidebarPanel = document.getElementById('mobile-sidebar-panel');
+const mobileSidebarClose = document.getElementById('mobile-sidebar-close');
+const mobileSidebarTrigger = document.getElementById('mobile-sidebar-trigger');
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+let activeIssueId = null;
+
+// ============================================================
+// BUILD SIDEBAR
+// ============================================================
+function buildSidebar() {
+  const grouped = {};
+  issues.forEach(issue => {
+    if (!grouped[issue.year]) grouped[issue.year] = [];
+    grouped[issue.year].push(issue);
+  });
+  const years = Object.keys(grouped).sort((a, b) => b - a);
+  totalIssuesEl.textContent = issues.length;
+
+  const renderList = (container) => {
+    container.innerHTML = '';
+    years.forEach((year, yearIdx) => {
+      const yearHeader = document.createElement('button');
+      yearHeader.className = 'w-full flex items-center justify-between px-4 py-3 text-[10px] tracking-[0.25em] uppercase font-bold text-secondary-fixed/50 hover:text-secondary-fixed/80 transition-colors';
+      yearHeader.innerHTML = `
+        <span>${year}</span>
+        <span class="material-symbols-outlined text-sm year-chevron ${yearIdx === 0 ? 'rotated' : ''}">expand_more</span>
+      `;
+
+      const yearList = document.createElement('div');
+      yearList.className = `year-issues ${yearIdx === 0 ? 'expanded' : ''}`;
+
+      yearHeader.addEventListener('click', () => {
+        yearList.classList.toggle('expanded');
+        yearHeader.querySelector('.year-chevron').classList.toggle('rotated');
+      });
+
+      grouped[year].forEach(issue => {
+        const item = document.createElement('button');
+        item.className = 'sidebar-item w-full text-left px-5 py-4 mb-1 cursor-pointer';
+        item.setAttribute('data-issue-id', issue.id);
+        item.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="item-icon-wrap mt-0.5 w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+              <span class="item-icon material-symbols-outlined text-slate-400 text-base">description</span>
+            </div>
+            <div class="min-w-0">
+              <div class="item-title text-sm font-semibold text-slate-200 truncate">${issue.title}</div>
+              <div class="item-date text-[11px] text-slate-500 mt-1 tracking-wide">${issue.month} ${issue.year}</div>
+            </div>
+          </div>
+        `;
+
+        item.addEventListener('click', () => {
+          loadIssue(issue);
+          closeMobileSidebar();
+        });
+
+        yearList.appendChild(item);
+      });
+
+      container.appendChild(yearHeader);
+      container.appendChild(yearList);
+    });
+  };
+
+  renderList(sidebarNav);
+  renderList(mobileSidebarContent);
+}
+
+// ============================================================
+// LOAD ISSUE
+// ============================================================
+function loadIssue(issue) {
+  activeIssueId = issue.id;
+
+  document.querySelectorAll('.sidebar-item').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-issue-id') === issue.id);
+  });
+
+  welcomeState.classList.add('hidden');
+  pdfViewer.classList.remove('hidden');
+  pdfViewer.classList.remove('animate-fade-in');
+  void pdfViewer.offsetWidth;
+  pdfViewer.classList.add('animate-fade-in');
+
+  pdfIframe.src = encodeURI(issue.file);
+  pdfTitle.textContent = issue.title;
+  pdfSubtitle.textContent = `${issue.month} ${issue.year} — Monthly Release`;
+  pdfDownloadBtn.href = encodeURI(issue.file);
+  pdfDownloadBtn.setAttribute('download', issue.file);
+  mobileCurrentLabel.textContent = issue.title;
+  history.replaceState(null, '', `#${issue.id}`);
+}
+
+// ============================================================
+// FULLSCREEN
+// ============================================================
+pdfFullscreenBtn.addEventListener('click', () => {
+  if (pdfIframe.requestFullscreen) pdfIframe.requestFullscreen();
+  else if (pdfIframe.webkitRequestFullscreen) pdfIframe.webkitRequestFullscreen();
+});
+
+// ============================================================
+// MOBILE SIDEBAR
+// ============================================================
+function openMobileSidebar() {
+  mobileSidebarOverlay.classList.add('open');
+  mobileSidebarPanel.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileSidebar() {
+  mobileSidebarOverlay.classList.remove('open');
+  mobileSidebarPanel.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+mobileSidebarTrigger?.addEventListener('click', openMobileSidebar);
+mobileMenuBtn?.addEventListener('click', openMobileSidebar);
+mobileSidebarClose?.addEventListener('click', closeMobileSidebar);
+mobileSidebarOverlay?.addEventListener('click', (e) => {
+  if (e.target === mobileSidebarOverlay) closeMobileSidebar();
+});
+
+// ============================================================
+// INIT
+// ============================================================
+buildSidebar();
+const hash = window.location.hash.replace('#', '');
+if (hash) {
+  const issue = issues.find(i => i.id === hash);
+  if (issue) loadIssue(issue);
+}
+</script>
+
+</body>
+</html>
